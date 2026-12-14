@@ -1,0 +1,25 @@
+d = input("Enter data: ")
+g = input("Enter generator: ")
+
+def crc(a):
+    a = list(a)
+
+    for i in range(len(a) - len(g) + 1):
+        if a[i] == '1':
+            for j in range(len(g)):
+                a[i+j] = str(int(a[i+j]) ^ int(g[j]))
+
+    return ''.join(a[-(len(g)-1):])
+
+
+r = crc(d + '0' * (len(g)-1))
+
+c = d + r
+
+print("CRC:", r)
+print("Transmitted data:", c)
+
+if '1' not in crc(c):
+    print("No Error")
+else:
+    print("Error detected")
