@@ -1,0 +1,20 @@
+from socket import *
+
+serverPort = 12000
+
+serverSocket = socket(AF_INET, SOCK_DGRAM)
+serverSocket.bind(("", serverPort))
+
+print("The server is ready to receive")
+
+while 1:
+    message, clientAddress = serverSocket.recvfrom(2048)
+
+    filename = message.decode()
+
+    file = open(filename, "r")
+    filecontents = file.read(2048)
+
+    serverSocket.sendto(filecontents.encode(), clientAddress)
+
+    file.close()
